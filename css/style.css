@@ -1,0 +1,780 @@
+/* Спортивный сайт - Современный минималистичный дизайн */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #eef2ff;
+    --dark: #0f172a;
+    --gray-900: #1e293b;
+    --gray-800: #334155;
+    --gray-600: #475569;
+    --gray-500: #64748b;
+    --gray-400: #94a3b8;
+    --gray-300: #cbd5e1;
+    --gray-200: #e2e8f0;
+    --gray-100: #f1f5f9;
+    --gray-50: #f8fafc;
+    --white: #ffffff;
+    --red: #ef4444;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--white);
+    color: var(--gray-800);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    margin: 0;
+}
+
+main { flex: 1; }
+
+/* Анимации - только для LIVE бейджа */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Навигация */
+.navbar {
+    background: var(--dark) !important;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    color: var(--gray-400) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    margin: 0 2px;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--white) !important;
+}
+
+/* Карточки */
+.card {
+    border: none;
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Статичные карточки без hover эффекта */
+.card-static:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--gray-100);
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    color: var(--gray-900);
+}
+
+.card-body { padding: 1.5rem; }
+
+.card-footer {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+    padding: 1rem 1.5rem;
+}
+
+/* Изображения-плейсхолдеры */
+.image-placeholder {
+    background: linear-gradient(135deg, var(--gray-200) 0%, var(--gray-100) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    font-size: 2rem;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+}
+
+/* Hero */
+.hero {
+    background: var(--gradient);
+    color: var(--white);
+    padding: 4rem 0 3rem;
+    margin: -1.5rem -0.75rem 2rem;
+    border-radius: 0 0 32px 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.hero .lead {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+/* Статистика */
+.stats-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 1.75rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.stats-box:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stats-box i {
+    font-size: 2rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.stats-box h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--gray-900);
+}
+
+.stats-box p {
+    color: var(--gray-500);
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   ТУРНИРНАЯ ТАБЛИЦА - ИСПРАВЛЕННАЯ
+   ============================================ */
+.standings-table {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    width: 100%;
+}
+
+.standings-table table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.standings-table th {
+    background: var(--gray-900);
+    color: var(--white);
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem 0.75rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.standings-table th:first-child {
+    width: 50px;
+    text-align: center;
+}
+
+.standings-table th:nth-child(2) {
+    text-align: left;
+    width: auto;
+}
+
+.standings-table td {
+    text-align: center;
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.standings-table td:first-child {
+    font-weight: 700;
+    width: 50px;
+}
+
+.standings-table td:nth-child(2) {
+    text-align: left;
+}
+
+.standings-table td:last-child {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.standings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.standings-table tbody tr {
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.standings-table tbody tr:hover {
+    background: var(--gray-100);
+}
+
+/* Позиции в таблице */
+.standings-table .position-1 td:first-child { 
+    color: var(--green);
+}
+
+.standings-table .position-2 td:first-child { 
+    color: var(--primary);
+}
+
+.standings-table .position-3 td:first-child { 
+    color: var(--yellow);
+}
+
+.standings-table .position-1 {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), transparent);
+}
+
+.standings-table .position-2 {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.08), transparent);
+}
+
+.standings-table .position-3 {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), transparent);
+}
+
+/* Трансляции */
+.broadcast-card {
+    border-left: 4px solid var(--primary);
+    position: relative;
+}
+
+.broadcast-card.live {
+    border-left-color: var(--red);
+}
+
+.broadcast-card.live::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.05), transparent);
+    pointer-events: none;
+}
+
+.live-badge {
+    background: linear-gradient(135deg, var(--red), #dc2626);
+    color: var(--white);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: pulse 2s infinite;
+}
+
+.score-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--gray-900);
+    letter-spacing: -2px;
+}
+
+.team-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.team-vs .team {
+    text-align: center;
+    flex: 1;
+}
+
+/* Лого команды */
+.team-logo {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--white);
+    margin: 0 auto 0.75rem;
+    box-shadow: var(--shadow);
+}
+
+/* События трансляции */
+.broadcast-events {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.event-item {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--gray-200);
+    margin-bottom: 0.75rem;
+    background: var(--gray-50);
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+}
+
+.event-item.goal { 
+    border-left-color: var(--green); 
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), var(--gray-50));
+}
+
+.event-item.card { 
+    border-left-color: var(--yellow); 
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.1), var(--gray-50));
+}
+
+.event-item.start, .event-item.end, .event-item.halftime {
+    border-left-color: var(--primary);
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.1), var(--gray-50));
+}
+
+.event-item.penalty, .event-item.var {
+    border-left-color: var(--red);
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.1), var(--gray-50));
+}
+
+.event-minute {
+    font-weight: 800;
+    color: var(--primary);
+    margin-right: 0.75rem;
+    font-size: 1rem;
+}
+
+/* Комментарии */
+.comment-item {
+    background: var(--white);
+    padding: 1.25rem;
+    border-radius: 16px;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-100);
+}
+
+.comment-author {
+    font-weight: 700;
+    color: var(--gray-900);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.comment-author::before {
+    content: '';
+    width: 32px;
+    height: 32px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: inline-flex;
+}
+
+.comment-date {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+.comment-likes {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+.comment-likes i {
+    color: var(--red);
+    margin-right: 0.25rem;
+}
+
+/* Формы */
+.form-control, .form-select {
+    border: 2px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Поиск */
+.search-box {
+    background: var(--white);
+    border-radius: 50px;
+    padding: 6px;
+    box-shadow: var(--shadow-lg);
+}
+
+.search-box input {
+    border: none;
+    padding-left: 1.25rem;
+    background: transparent;
+}
+
+.search-box input:focus { box-shadow: none; }
+
+.search-box .btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50% !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Кнопки */
+.btn {
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--gradient);
+    opacity: 0.9;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* Бейджи */
+.badge {
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+}
+
+.badge.bg-primary { background: var(--gradient) !important; }
+.badge.bg-secondary { background: var(--gray-500) !important; }
+.badge.bg-success { background: var(--green) !important; }
+.badge.bg-danger { background: var(--red) !important; }
+.badge.bg-dark { background: var(--gray-900) !important; }
+
+/* Информация о команде */
+.team-header {
+    background: var(--gradient);
+    color: var(--white);
+    padding: 3rem;
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.team-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.team-header .team-logo {
+    background: rgba(255,255,255,0.2);
+    width: 120px;
+    height: 120px;
+    font-size: 3rem;
+}
+
+/* Админ панель */
+.admin-layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.admin-sidebar {
+    background: var(--gray-900);
+    min-height: 100%;
+    padding-top: 1.5rem;
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+}
+
+.admin-sidebar .nav-link {
+    color: var(--gray-400);
+    padding: 0.875rem 1.25rem;
+    border-radius: 12px;
+    margin: 4px 0.75rem;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+}
+
+.admin-sidebar .nav-link.active {
+    background: var(--gradient);
+    color: var(--white);
+}
+
+.admin-sidebar .nav-link i {
+    margin-right: 0.75rem;
+    width: 20px;
+}
+
+/* Кнопки действий в админке */
+.btn-group .btn {
+    border-radius: 8px !important;
+    margin-right: 4px;
+}
+
+.btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+/* Футер */
+footer {
+    background: var(--gray-900);
+    color: var(--gray-400);
+    padding: 3rem 0 2rem;
+    margin-top: auto;
+}
+
+footer h5, footer h6 {
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+footer a {
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover { 
+    color: var(--white);
+}
+
+/* Списки */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid var(--gray-100);
+    padding: 1rem 1.25rem;
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:last-child { border-bottom: none; }
+
+.list-group-item-action:hover { 
+    background: var(--gray-100);
+}
+
+.list-group-item.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.list-group-item.active:hover {
+    background: var(--primary-dark);
+}
+
+/* Хлебные крошки */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb-item a { 
+    color: var(--primary); 
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover { color: var(--primary-dark); }
+.breadcrumb-item.active { color: var(--gray-500); }
+
+/* Алерты */
+.alert {
+    border: none;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+}
+
+.alert-success { 
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), var(--white));
+    border-left: 4px solid var(--green);
+    color: #065f46;
+}
+
+.alert-danger { 
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.1), var(--white));
+    border-left: 4px solid var(--red);
+    color: #991b1b;
+}
+
+.alert-info { 
+    background: linear-gradient(90deg, var(--primary-light), var(--white));
+    border-left: 4px solid var(--primary);
+    color: var(--primary-dark);
+}
+
+/* Скроллбар */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* Dropdown */
+.dropdown-menu {
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 0.5rem;
+}
+
+.dropdown-item { 
+    padding: 0.75rem 1rem; 
+    font-size: 0.9rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover { 
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Sport type badges */
+.sport-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--gray-100);
+    color: var(--gray-600);
+}
+
+.sport-badge.football { background: #dcfce7; color: #166534; }
+.sport-badge.hockey { background: #dbeafe; color: #1e40af; }
+.sport-badge.basketball { background: #fef3c7; color: #92400e; }
+.sport-badge.volleyball { background: #fce7f3; color: #9d174d; }
+
+/* Views counter */
+.views-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .hero { padding: 2.5rem 0 2rem; border-radius: 0 0 24px 24px; }
+    .hero h1 { font-size: 1.75rem; }
+    .score-display { font-size: 2rem; }
+    .team-logo { width: 60px; height: 60px; font-size: 1.5rem; }
+    .stats-box { padding: 1.25rem; }
+    .stats-box h3 { font-size: 1.5rem; }
+    .card { border-radius: 12px; }
+    
+    .standings-table th,
+    .standings-table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Утилиты */
+.text-gradient {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
